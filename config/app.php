@@ -2,6 +2,7 @@
 
 
 // arquivo mestre que prepara tudo antes da página abrir
+// teste
 
 session_start();
 
