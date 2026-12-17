@@ -9,7 +9,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tarefas 2026</title>
+    <title> 📁 Tarefas 2026</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
@@ -20,7 +20,7 @@
 <nav class="navbar navbar-dark bg-dark mb-4">
     <div class="container">
         <!-- o BASE_URL garante que o link sempre volte para a págna inicial -->
-        <a class="navbar-brand fw-bold" href="<?= BASE_URL ?>index.php"> Tarefas 2026</a>
+        <a class="navbar-brand fw-bold" href="<?= BASE_URL ?>index.php"> 📁 Tarefas 2026</a>
     </div>
 </nav>
     <!-- container principal onde o conteúdo de cada página vai aparecer -->
