@@ -17,6 +17,8 @@ $hoje = date("Y-m-d");
 <!-- titulo da pagina  -->
 <h1 class="h3 mb-3"> Minhas tarefas </h1>
 
+<a href="<?= BASE_URL ?>create.php" class="btn btn-success mb-3">+ Nova tarefa</a>
+
 <?php if (count($tarefas) === 0): ?>
     <div class="alert alert-info">Nenhuma tarefa cadastrada ainda.</div>
     <?php endif; ?>
