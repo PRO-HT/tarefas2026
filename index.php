@@ -18,11 +18,11 @@ $hoje = date("Y-m-d");
 <h1 class="h3 mb-3"> Minhas tarefas </h1>
 
 <?php if (count($tarefas) === 0): ?>
-    <div class="alert alert-info">Nenhuma tarefa cadastrada ainda.</div>;
+    <div class="alert alert-info">Nenhuma tarefa cadastrada ainda.</div>
     <?php endif; ?>
 
 <?php foreach ($tarefas as $t): ?>
-    <div class="card mb-3shadow">
+    <div class="card mb-3 shadow">
         <div class="card-body">
             <div class="d-flex justify-content-between align-items-center">
                 <h2 class="h5 mb-0"><?= e($t["titulo"]) ?></h2>

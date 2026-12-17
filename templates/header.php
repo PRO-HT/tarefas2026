@@ -11,7 +11,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tarefas 2026</title>
 
-    <link rel="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" href="style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 
 <body class="bg-light">
@@ -33,20 +33,11 @@
     
     <!-- se existir uma mensagem, ele desenha esse aviso verde do Bootstrap -->
     <?php if ($mensagem): ?>
-        <!-- a  vacina e() protege o texto antes de mostrar na tela -->
-        <?=  e($mensagem) ?>
-
-        <!-- botao de fechar (x) para o usuario dispensar o aviso -->
-
-        <button: type="button" class="btn-close data-bs-dismiss="alert""> </button:type>
-
-</div>
-
-<?php endif; ?>
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <!-- a vacina e() protege o texto antes de mostrar na tela -->
+            <?= e($mensagem) ?>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fechar"></button>
+        </div>
+    <?php endif; ?>
 
 <!-- se não tiver mensagem, o php não desenha nada e segue normal -->
-
-
-
-</body>
-</html>
