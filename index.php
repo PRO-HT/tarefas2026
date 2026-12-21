@@ -39,13 +39,17 @@ $hoje = date("Y-m-d");
 
             <!-- a descricao tambem passa pela vacina -->
             <p class="card-text text-muted mt-2"><?= e($t["descricao"]) ?></p>
-
+                
+            
             <!-- transforma a data do banco (2026-12-04) em texto brasileiro (04/12/2026) -->
-            <small class="text-muted">Vence em:
-                <?= $t["vencimento"]
-                    ? date("d/m/Y", strtotime($t["vencimento"]))
-                    : "Sem data" ?>
-            </small>
+            <div class="d-flex justify-content-between align-items-center mt-2">
+                <small class="text-muted">Vence em:
+                    <?= $t["vencimento"]
+                        ? date("d/m/Y", strtotime($t["vencimento"]))
+                        : "Sem data" ?>
+                </small>
+                <a href="<?= BASE_URL ?>edit.php?id=<?= e($t['id']) ?>" class="btn btn-sm btn-outline-primary">Editar</a>
+            </div>
         </div>
     </div>
 <?php endforeach; ?>

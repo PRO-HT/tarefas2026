@@ -5,6 +5,7 @@
 require_once "config/app.php";
 
 // essas 4 linhas pegam o que o usuário digitou em cada campo do formulário
+$id = $_POST["id"] ?? null;
 $titulo = $_POST["titulo"] ?? "";
 $descricao = $_POST["descricao"] ?? "";
 $vencimento = $_POST["vencimento"] ?? "";
@@ -12,19 +13,28 @@ $status = $_POST["status"] ?? "pendente";
 
 // se título ou vencimento vierem vazios, volta pro formulário sem gravar nada
 if ($titulo === "" || $vencimento === "") {
-    // quando o aviso para a próxima tela
-    // volta pro formulário
-    // para o código aqui
-    header("Location:" . BASE_URL . "create.php");
+    if ($id) {
+        header("Location: " . BASE_URL . "edit.php?id=" . urlencode((string) $id));
+    } else {
+        header("Location: " . BASE_URL . "create.php");
+    }
     exit;
 }
 
-// esse SQL tem buracos (?) no lugar dos dados; assim o que o usuário digita não vira comando
-$sql = "INSERT INTO tarefas (titulo, descricao, vencimento, status) VALUES (?, ?, ?, ?)";
-$stmt = $conn->prepare($sql);
-$stmt->execute([$titulo, $descricao, $vencimento, $status]);
+// se id existir, atualiza a tarefa; senão, cria uma nova tarefa
+if ($id) {
+    $sql = "UPDATE tarefas SET titulo = ?, descricao = ?, vencimento = ?, status = ? WHERE id = ?";
+    $stmt = $conn->prepare($sql);
+    $stmt->execute([$titulo, $descricao, $vencimento, $status, $id]);
 
-flash_set("Tarefa criada com sucesso!");
+    flash_set("Tarefa atualizada com sucesso!");
+} else {
+    $sql = "INSERT INTO tarefas (titulo, descricao, vencimento, status) VALUES (?, ?, ?, ?)";
+    $stmt = $conn->prepare($sql);
+    $stmt->execute([$titulo, $descricao, $vencimento, $status]);
+
+    flash_set("Tarefa criada com sucesso!");
+}
 
 header("Location: " . BASE_URL . "index.php");
 exit;

@@ -1,6 +1,6 @@
 <?php 
 
-require_once 'config.php';
+require_once 'config/app.php';
 
 $id = $_GET['id'] ?? null; // Get the ID from the query parameter
 
